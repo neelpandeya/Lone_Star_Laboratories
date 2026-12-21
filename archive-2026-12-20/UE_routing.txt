@@ -1,0 +1,22 @@
+UE=10.45.0.3
+OGSTUN=10.45.0.1
+Out interface=eno8303
+
+Outgoing traffic:
+sudo iptables -I FORWARD 1 \
+  -i ogstun -o eno8303 \
+  -s 10.45.0.3/32 \
+  -j ACCEPT
+
+Allow return traffic:
+sudo iptables -I FORWARD 1 \
+  -i eno8303 -o ogstun \
+  -d 10.45.0.3/32 \
+  -m conntrack --ctstate ESTABLISHED,RELATED \
+  -j ACCEPT
+
+Enable NAT:
+sudo iptables -t nat -I POSTROUTING 1 \
+  -s 10.45.0.3/32 \
+  -o eno8303 \
+  -j MASQUERADE

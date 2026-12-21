@@ -1,0 +1,17 @@
+For Hugo Quectel modem module:
+db.equipments.insertOne({
+    imei: "863305040545195",
+    status: "WHITELISTED",
+})
+
+
+
+
+For Gerardo Quectel module:
+
+db.equipments.insertOne({
+    imei: "863305041073932",
+    status: "WHITELISTED",
+})
+
+
